@@ -20,3 +20,14 @@ Manual tests on the device, recorded for every requirement (NF-05). Each require
 | 2026-11-18 | v0.6.0 | FR-07 | After "Save as default" and a restart, the saved stop and type are selected | Pass | Felix |
 | 2026-11-18 | v0.6.0 | FR-08 | After changing stop/type and pressing "Reset to default", the saved defaults are selected again | Pass | Felix |
 | 2026-11-18 | v0.6.0 | FR-01, FR-03, FR-04 | Regression: start screen, swiping and settings screen still work | Pass | Felix |
+| - | v0.7.0 | FR-05 | Settings: tapping Stop opens the stop picker; choosing a saved stop loads live departures for it | Pass | Paulius |
+| - | v0.7.0 | FR-05 | Searching for a stop not in the list (e.g. "Ronneby") lists matching stops; choosing one loads its departures | Pass | Paulius |
+| - | v0.7.0 | FR-07, FR-08 | A searched stop can be saved as default, is selected after a restart, and Reset brings it back | Pass | Paulius |
+| - | v0.7.0 | FR-11 | Settings shows "Wi-Fi: Connected"; turning off the hotspot shows "Not connected" within 5 s | Pass | Paulius |
+| - | v0.7.0 | FR-11 | With a wrong Trafiklab key the status shows an error instead of "updated N s ago" | Pass | Paulius |
+| - | v0.7.0 | FR-12 | The journey screen is reached by swiping right from the departure screen | Pass | Paulius |
+| - | v0.7.0 | FR-13 | From and To can be chosen from the saved stops and by search; the chosen stops are shown on the buttons | Pass | Paulius |
+| - | v0.7.0 | FR-14 | Find journey shows the journey that arrives first, with the departure time at every stop where you change | Pass | Paulius |
+| - | v0.7.0 | FR-01 to FR-06 | Regression: start screen, swiping, departures and transport type filter still work | Pass | Paulius |
+| - | v0.7.1 | FR-09 | "Live data: updated N s ago" goes back to 0 about every 60 s, and the departure list updates | Pass | Felix |
+| - | v0.7.1 | FR-10 | The Refresh button on the settings screen updates the departures within 5 s | Pass | Felix |

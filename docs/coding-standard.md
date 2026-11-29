@@ -7,12 +7,12 @@ This is the coding standard for Group 12's project (NF-01). It is based on the s
 | What | Style | Example |
 |---|---|---|
 | Functions | `snake_case`, starting with a verb | `show_departures()`, `connect_wifi()` |
-| Event callbacks (LVGL) | `on_<thing>_<event>` | `on_stop_changed()`, `on_show_clicked()` |
-| Variables | `snake_case` | `current_stop`, `departure_list` |
+| Event callbacks (LVGL) | `on_<thing>_<event>` | `on_stop_btn_clicked()`, `on_show_clicked()` |
+| Variables | `snake_case` | `stop_id`, `departure_list` |
 | Constants and fixed lists | `UPPER_CASE` | `STOPS`, `STOP_IDS`, `FW_VERSION` |
-| Structs | `PascalCase` | `Departure` |
-| Struct fields | `snake_case` | `delay_min` |
-| Tiles and their title labels | `t1`, `t2`, `t3` and `t1_label` ... (as in the template) | `t3_label` |
+| Structs (none at the moment) | `PascalCase` | `StopChoice` |
+| Struct fields | `snake_case` | `stop_id` |
+| Tiles and their title labels | `t1` to `t4` and `t1_label` ... (as in the template) | `t4_label` |
 
 Use names that say what something is. Avoid one-letter names, except loop counters (`i`) and the LVGL event parameter (`e`).
 
@@ -45,13 +45,17 @@ static void example(int value)
 
 - All our code is in `project/`. The skeleton files (`src/`, `boards/`, `platformio.ini` and the other template files) are not changed (NF-04).
 - Order in `project.ino`: includes, then constants and global variables, then helper functions, then screen functions, then `setup()` and `loop()`.
-- Keep functions short and focused on one job. Reuse the helpers (`add_label()`, `add_button()`, `make_column()`) instead of copying code.
+- Keep functions short and focused on one job. Reuse the helpers instead of copying code:
+  - `add_label()`, `add_row()` (wrapping text), `add_button()`, `add_list()` (black scrolling list), `make_column()`
+  - `add_stop_button()`: a button that shows a stop and opens the stop picker
+  - `get_json()`: every download from Trafiklab or ResRobot goes through this function
+- Use an ArduinoJson filter when an API answer is large, so only the fields we show are kept in memory.
 - Global variables are `static`, as in the template.
-- Text shown on the screen is ASCII only (the fonts have no å, ä or ö), so `Grasvik` instead of `Gräsvik`.
+- Text shown on the screen is ASCII only (the fonts have no å, ä or ö), so `Grasvik` instead of `Gräsvik`. Names from the APIs go through `to_ascii()`, and journey stop names through `short_name()`, which also removes the municipality, e.g. "(Karlskrona kn)".
 
 ## Secrets
 
-- Wi-Fi details and the Trafiklab API key go only in `project/secrets.h`, which is in `.gitignore` and is never committed.
+- Wi-Fi details and the API keys (Trafiklab Realtime and ResRobot) go only in `project/secrets.h`, which is in `.gitignore` and is never committed.
 - `project/secrets.example.h` shows which values are needed and is kept up to date.
 
 ## Git and pull requests
