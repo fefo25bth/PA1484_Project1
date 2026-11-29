@@ -14,7 +14,7 @@
 
 LilyGo_Class amoled;
 
-static const char* FW_VERSION = "v0.7.0";
+static const char* FW_VERSION = "v0.7.1";
 
 static lv_obj_t* tileview;
 static lv_obj_t* t1;              // Tile #1: start screen (FR-01)
@@ -266,6 +266,18 @@ static void on_reset_clicked(lv_event_t* e)
 
   lv_label_set_text(settings_status, "Reset to default");
   Serial.printf("Reset to default: %s, type %d\n", stop_name.c_str(), current_type);
+}
+
+// Funktion: Manually refreshes departure data from Trafiklab
+static void on_refresh_clicked(lv_event_t* e)
+{
+  LV_UNUSED(e);
+
+  load_live_departures();
+  show_departures();
+
+  lv_label_set_text(settings_status, "Departures refreshed");
+  Serial.println("Departure data manually refreshed.");
 }
 
 // Function: Shows departures for the transport type chosen in the dropdown (FR-06)
@@ -583,6 +595,8 @@ static void create_ui()
     // Save and reset the default settings (FR-07, FR-08)
     add_button(t2, LV_SYMBOL_SAVE " Save as default", on_save_clicked);
     add_button(t2, LV_SYMBOL_REFRESH " Reset to default", on_reset_clicked);
+    // Manually refresh departure data
+    add_button(t2, LV_SYMBOL_REFRESH " Refresh departures", on_refresh_clicked);
     settings_status = add_label(t2, "", &lv_font_montserrat_20);
 
     // Wi-Fi and live data status, updated every second (FR-11)
@@ -714,6 +728,19 @@ static void test_trafiklab(int stop)
     }
   }
 }
+// Automatically refreshes live departures every 60 seconds
+static void auto_refresh_cb(lv_timer_t* timer)
+{
+    LV_UNUSED(timer);
+
+    // Only refresh if WiFi is connected
+    if (WiFi.status() == WL_CONNECTED) {
+        Serial.println("Automatic refresh...");
+
+        load_live_departures();
+        show_departures();
+    }
+}
 
 // Must have function: Setup is run once on startup
 void setup()
@@ -739,6 +766,8 @@ void setup()
   // Show live departures for the saved (or first) stop (FR-02, FR-07)
   load_live_departures();
   show_departures();
+  // Automatic refresh every 60 seconds
+  lv_timer_create(auto_refresh_cb, 60000, NULL);
 }
 
 // Must have function: Loop runs continuously on device after setup
